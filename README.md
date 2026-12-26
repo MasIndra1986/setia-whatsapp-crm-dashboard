@@ -44,3 +44,5 @@ This is one static HTML file. It can be hosted on GitHub Pages, Netlify, Cloudfl
 - `src/crm.js` - validation and metric logic
 - `test/crm.test.js` - Node test suite
 - `package.json` - test and local serve scripts
+---
+Built AI-assisted, then reviewed and tested by Indra Setiawan, Setia Digital, Banyuwangi, Indonesia. Portfolio sample with fictional data only, not client work. 5 of 5 tests passed.
