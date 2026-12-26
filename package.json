@@ -1,0 +1,1 @@
+{"description":"Static WhatsApp CRM dashboard portfolio sample with fictional data","engines":{"node":">=18"},"name":"setia-whatsapp-crm-dashboard-sample","private":true,"scripts":{"serve":"python3 -m http.server 4173 --directory public","test":"node --test"},"version":"0.1.0"}
