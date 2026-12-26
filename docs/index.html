@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setia Digital WhatsApp CRM Dashboard Sample</title>
+<style>
+:root{--navy:#07182f;--panel:#0d2442;--gold:#d8a93f;--text:#f5f1e6;--muted:#b9c4d4;--line:#24466e;--green:#36c98f;--amber:#f2b84b;--blue:#58a6ff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(160deg,#04101f,#0a2242);color:var(--text)}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 44px}header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.brand{letter-spacing:.18em;color:var(--gold);font-weight:700;font-size:13px}h1{margin:8px 0;font-size:clamp(30px,5vw,52px);line-height:1.05}.sub{color:var(--muted);max-width:720px;line-height:1.55}
+.badge{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:9px 13px;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.card,.panel{background:rgba(13,36,66,.92);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.label{color:var(--muted);font-size:13px}.metric{font-size:34px;font-weight:800;margin-top:6px}.hint{color:var(--muted);font-size:13px;margin-top:5px}
+.cols{display:grid;grid-template-columns:1.55fr .95fr;gap:14px}.panel{margin-bottom:14px}h2{margin:0 0 14px;font-size:21px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.pill{display:inline-block;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700}.new{background:#173d68;color:#9cc8ff}.in_progress{background:#123f31;color:#7de8bb}.waiting_client{background:#4a3511;color:#ffd27d}.delivered{background:#26364d;color:#d7e3f2}
+.bar-row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin:13px 0;font-size:14px}.bar{height:14px;background:#102d50;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--gold),#f3d27a);border-radius:999px}
+.follow{border-left:4px solid var(--gold);padding:10px 12px;background:#0a1e38;border-radius:10px;margin:10px 0}.follow b{display:block}.follow span{color:var(--muted);font-size:13px}
+footer{color:var(--muted);font-size:13px;line-height:1.6;margin-top:18px}.gold{color:var(--gold);font-weight:700}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}table{font-size:13px}.bar-row{grid-template-columns:112px 1fr 38px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div>
+<div class="brand">SETIA DIGITAL</div>
+<h1>WhatsApp CRM Dashboard</h1>
+<p class="sub">A clear sample for small businesses and agencies: order queue, pilot status, WhatsApp funnel, follow-ups, and revenue pipeline in one view.</p>
+</div>
+<div class="badge">Portfolio demo</div>
+</header>
+
+<section class="grid" aria-label="Key metrics">
+<div class="card"><div class="label">Open orders</div><div class="metric" id="openOrders">-</div><div class="hint">Across WhatsApp, Instagram, and email</div></div>
+<div class="card"><div class="label">Pipeline value</div><div class="metric" id="pipeline">-</div><div class="hint">Open fictional pilot orders</div></div>
+<div class="card"><div class="label">Delivered value</div><div class="metric" id="delivered">-</div><div class="hint">Completed sample work</div></div>
+<div class="card"><div class="label">Visit to paid pilot</div><div class="metric" id="conversion">-</div><div class="hint">Landing visit to paid pilot</div></div>
+</section>
+
+<div class="cols">
+<section class="panel">
+<h2>Order queue and pilot status</h2>
+<table>
+<thead><tr><th>Order</th><th>Customer</th><th>Service</th><th>Status</th><th>Value</th><th>Due</th></tr></thead>
+<tbody id="orders"></tbody>
+</table>
+</section>
+
+<div>
+<section class="panel">
+<h2>WhatsApp funnel</h2>
+<div id="funnel"></div>
+</section>
+<section class="panel">
+<h2>Follow-up today</h2>
+<div id="followUps"></div>
+</section>
+</div>
+</div>
+
+<section class="panel">
+<h2>What this sample proves</h2>
+<p class="sub">Setia Digital can package a customer workflow into a simple operating dashboard: capture the chat, qualify the need, send a clear pilot offer, track delivery, and follow up before the lead goes cold. A production version can connect WhatsApp, forms, spreadsheets, or a database after the client approves the workflow and data rules.</p>
+</section>
+
+<footer>
+<span class="gold">Disclosure:</span> Demo portfolio sample. All names, orders, and metrics are fictional examples. No real customer data, no live WhatsApp connection, and no external requests from this page.
+</footer>
+</main>
+<script>
+const data = {
+  orders: [
+    {id:'SD-DEMO-001',customer:'Demo Bakery',service:'WhatsApp catalog pilot',status:'in_progress',valueUsd:49,due:'2027-01-05'},
+    {id:'SD-DEMO-002',customer:'Demo Clinic',service:'Appointment reminder flow',status:'waiting_client',valueUsd:99,due:'2027-01-07'},
+    {id:'SD-DEMO-003',customer:'Demo Fashion',service:'AI product reels',status:'new',valueUsd:75,due:'2027-01-09'},
+    {id:'SD-DEMO-004',customer:'Demo Hotel',service:'GEO audit',status:'delivered',valueUsd:99,due:'2027-01-03'},
+    {id:'SD-DEMO-005',customer:'Demo Coffee',service:'WhatsApp order queue',status:'in_progress',valueUsd:129,due:'2027-01-10'}
+  ],
+  funnel: [
+    {stage:'Landing visits',count:420},
+    {stage:'WhatsApp clicks',count:96},
+    {stage:'Qualified chats',count:38},
+    {stage:'Pilot proposals',count:14},
+    {stage:'Paid pilots',count:5}
+  ],
+  followUps: [
+    {customer:'Demo Bakery',action:'Send catalog draft for approval',due:'Today',priority:'high'},
+    {customer:'Demo Clinic',action:'Confirm reminder wording',due:'Tomorrow',priority:'medium'},
+    {customer:'Demo Fashion',action:'Share reel sample and pilot price',due:'In 2 days',priority:'medium'}
+  ]
+};
+const money = n => '$' + n.toLocaleString('en-US');
+const open = data.orders.filter(o => o.status !== 'delivered');
+document.getElementById('openOrders').textContent = open.length;
+document.getElementById('pipeline').textContent = money(open.reduce((s,o)=>s+o.valueUsd,0));
+document.getElementById('delivered').textContent = money(data.orders.filter(o=>o.status==='delivered').reduce((s,o)=>s+o.valueUsd,0));
+document.getElementById('conversion').textContent = (Math.round((data.funnel.at(-1).count/data.funnel[0].count)*1000)/10) + '%';
+document.getElementById('orders').innerHTML = data.orders.map(o =>
+  '<tr><td>'+o.id+'</td><td><b>'+o.customer+'</b></td><td>'+o.service+'</td><td><span class="pill '+o.status+'">'+o.status.replace('_',' ')+'</span></td><td>'+money(o.valueUsd)+'</td><td>'+o.due+'</td></tr>'
+).join('');
+const max = data.funnel[0].count;
+document.getElementById('funnel').innerHTML = data.funnel.map(f =>
+  '<div class="bar-row"><span>'+f.stage+'</span><div class="bar"><div class="fill" style="width:'+Math.max(3,(f.count/max)*100)+'%"></div></div><b>'+f.count+'</b></div>'
+).join('');
+document.getElementById('followUps').innerHTML = data.followUps.map(f =>
+  '<div class="follow"><b>'+f.customer+' - '+f.priority+'</b><span>'+f.action+' | Due: '+f.due+'</span></div>'
+).join('');
+</script>
+</body>
+</html>
